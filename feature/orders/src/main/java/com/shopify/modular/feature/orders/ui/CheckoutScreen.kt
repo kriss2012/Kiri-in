@@ -173,11 +173,18 @@ fun ShippingStep(
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(Modifier.width(8.dp))
-                Text(
-                    text = if (it.isEligible) "You are in our delivery zone!" else "Sorry, we only deliver within 10km of Pachora.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (it.isEligible) Color(0xFF4CAF50) else MaterialTheme.colorScheme.error
-                )
+                Column {
+                    Text(
+                        text = if (it.isEligible) "You are in our delivery zone!" else "Sorry, we only deliver within 10km of Pachora.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (it.isEligible) Color(0xFF4CAF50) else MaterialTheme.colorScheme.error
+                    )
+                    Text(
+                        text = "Current Distance: ${"%.2f".format(it.distanceKm)} km",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.outline
+                    )
+                }
             }
         }
 
