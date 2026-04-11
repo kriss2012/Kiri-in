@@ -1,5 +1,5 @@
 import express, { Request, Response } from 'express';
-import { products } from '../data/products';
+import { products } from '../data/products.js';
 
 const router = express.Router();
 
