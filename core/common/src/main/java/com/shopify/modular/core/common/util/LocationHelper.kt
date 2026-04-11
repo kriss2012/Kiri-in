@@ -36,7 +36,11 @@ class LocationHelper @Inject constructor(
                 val isEligible = distance <= maxDistanceMeters
 
                 val geocoder = Geocoder(context, Locale.getDefault())
-                val addresses = geocoder.getFromLocation(it.latitude, it.longitude, 1)
+                val addresses = try {
+                    geocoder.getFromLocation(it.latitude, it.longitude, 1)
+                } catch (e: Exception) {
+                    null
+                }
                 
                 if (!addresses.isNullOrEmpty()) {
                     val address = addresses[0]
@@ -47,7 +51,16 @@ class LocationHelper @Inject constructor(
                         isEligible = isEligible,
                         distanceKm = distance / 1000.0
                     )
-                } else null
+                } else {
+                    // Fallback: Still return eligibility and distance even if address lookup fails
+                    AddressResult(
+                        street = "Unknown Street",
+                        city = "Unknown City",
+                        zipCode = "",
+                        isEligible = isEligible,
+                        distanceKm = distance / 1000.0
+                    )
+                }
             }
         } catch (e: Exception) {
             null
