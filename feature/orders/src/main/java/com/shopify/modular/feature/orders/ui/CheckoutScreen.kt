@@ -11,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -39,16 +40,24 @@ fun CheckoutScreen(
     val scope = rememberCoroutineScope()
     var isProcessing by remember { mutableStateOf(false) }
 
+    // Detected Address State
+    val detectedAddress by ordersViewModel.detectedAddress.collectAsState()
+
     // Android 13+ Notification Permission Launcher
-    val permissionLauncher = rememberLauncherForActivityResult(
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { }
+
+    // Location Permission Launcher
+    val locationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
-        // Handle permission result if needed
+        if (isGranted) ordersViewModel.detectLocation()
     }
 
     LaunchedEffect(Unit) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 
@@ -77,7 +86,11 @@ fun CheckoutScreen(
 
             Box(modifier = Modifier.animateContentSize()) {
                 when (currentStep) {
-                    CheckoutStep.SHIPPING -> ShippingStep { currentStep = CheckoutStep.SUMMARY }
+                    CheckoutStep.SHIPPING -> ShippingStep(
+                        detectedAddress = detectedAddress,
+                        onDetectClick = { locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION) },
+                        onNext = { currentStep = CheckoutStep.SUMMARY }
+                    )
                     CheckoutStep.SUMMARY -> SummaryStep(totalAmount) { currentStep = CheckoutStep.PAYMENT }
                     CheckoutStep.PAYMENT -> PaymentStep(isProcessing) {
                         scope.launch {
@@ -111,12 +124,42 @@ fun StepItem(label: String, icon: ImageVector, isActive: Boolean) {
 }
 
 @Composable
-fun ShippingStep(onNext: () -> Unit) {
+fun ShippingStep(
+    detectedAddress: com.shopify.modular.core.common.util.LocationHelper.AddressResult?,
+    onDetectClick: () -> Unit,
+    onNext: () -> Unit
+) {
+    var street by remember { mutableStateOf("") }
+    var city by remember { mutableStateOf("") }
+    var zipCode by remember { mutableStateOf("") }
+
+    // Update fields when location is detected
+    LaunchedEffect(detectedAddress) {
+        detectedAddress?.let {
+            street = it.street
+            city = it.city
+            zipCode = it.zipCode
+        }
+    }
+
     ShopifyCard {
-        Text("Shipping Address", fontWeight = FontWeight.Bold)
-        OutlinedTextField(value = "123 Kiri Lane", onValueChange = {}, label = { Text("Street") }, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(value = "New Delhi", onValueChange = {}, label = { Text("City") }, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(value = "110001", onValueChange = {}, label = { Text("Zip Code") }, modifier = Modifier.fillMaxWidth())
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("Shipping Address", fontWeight = FontWeight.Bold)
+            TextButton(onClick = onDetectClick) {
+                Icon(Icons.Default.MyLocation, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(4.dp))
+                Text("Detect")
+            }
+        }
+        
+        OutlinedTextField(value = street, onValueChange = { street = it }, label = { Text("Street") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = city, onValueChange = { city = it }, label = { Text("City") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = zipCode, onValueChange = { zipCode = it }, label = { Text("Zip Code") }, modifier = Modifier.fillMaxWidth())
+        
         Spacer(modifier = Modifier.height(16.dp))
         PremiumButton(text = "Continue to Summary", onClick = onNext)
     }
