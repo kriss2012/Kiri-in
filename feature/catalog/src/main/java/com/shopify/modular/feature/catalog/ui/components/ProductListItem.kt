@@ -5,8 +5,9 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,6 +29,8 @@ fun ProductListItem(
     product: Product,
     onProductClick: (Product) -> Unit,
     onAddToCart: (Product) -> Unit,
+    onWishClick: () -> Unit = {},
+    isWished: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     var isPressed by remember { mutableStateOf(false) }
@@ -56,6 +59,23 @@ fun ProductListItem(
                     contentScale = ContentScale.Crop
                 )
                 
+                IconButton(
+                    onClick = onWishClick,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)
+                        .background(
+                            Color.White.copy(alpha = 0.7f),
+                            shape = androidx.compose.foundation.shape.CircleShape
+                        )
+                ) {
+                    Icon(
+                        if (isWished) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                        contentDescription = "Wishlist",
+                        tint = if (isWished) Color.Red else Color.Gray
+                    )
+                }
+
                 // Animated Add to Cart Button on top of Image
                 IconButton(
                     onClick = {
