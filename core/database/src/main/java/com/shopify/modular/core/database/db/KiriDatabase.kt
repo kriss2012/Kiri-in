@@ -5,7 +5,13 @@ import androidx.room.RoomDatabase
 import com.shopify.modular.core.database.dao.WishlistDao
 import com.shopify.modular.core.database.entity.WishlistItemEntity
 
-@Database(entities = [WishlistItemEntity::class], version = 1, exportSchema = false)
+@Database(
+    entities = [WishlistItemEntity::class, CartItemEntity::class, NotificationEntity::class],
+    version = 1,
+    exportSchema = false
+)
 abstract class KiriDatabase : RoomDatabase() {
     abstract fun wishlistDao(): WishlistDao
+    abstract fun cartDao(): CartDao
+    abstract fun notificationDao(): NotificationDao
 }
