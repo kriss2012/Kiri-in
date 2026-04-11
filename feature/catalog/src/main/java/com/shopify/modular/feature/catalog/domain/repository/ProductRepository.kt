@@ -9,9 +9,9 @@ import javax.inject.Singleton
 class ProductRepository @Inject constructor(
     private val apiService: KiriApiService
 ) {
-    suspend fun getProducts(): List<Product> {
+    suspend fun getProducts(search: String? = null, category: String? = null): List<Product> {
         return try {
-            apiService.getProducts()
+            apiService.getProducts(search, category)
         } catch (e: Exception) {
             // Future: Handle error or return cached data
             emptyList()
