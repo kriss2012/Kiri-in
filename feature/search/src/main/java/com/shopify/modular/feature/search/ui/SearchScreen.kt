@@ -1,54 +1,81 @@
 package com.shopify.modular.feature.search.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.shopify.modular.core.common.model.Product
+import com.shopify.modular.core.common.viewmodel.CartViewModel
 import com.shopify.modular.core.designsystem.animations.shimmerLoadingAnimation
+import com.shopify.modular.feature.catalog.ui.components.ProductListItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(
-    modifier: Modifier = Modifier
+    onProductClick: (Product) -> Unit,
+    modifier: Modifier = Modifier,
+    searchViewModel: SearchViewModel = hiltViewModel(),
+    cartViewModel: CartViewModel = hiltViewModel()
 ) {
-    var searchQuery by remember { mutableStateOf("") }
+    val searchQuery by searchViewModel.searchQuery.collectAsState()
+    val searchResults by searchViewModel.searchResults.collectAsState()
+    val isLoading by searchViewModel.isLoading.collectAsState()
 
     Scaffold(
         topBar = {
             SearchBar(
                 query = searchQuery,
-                onQueryChange = { searchQuery = it },
-                onSearch = { },
-                active = false,
+                onQueryChange = { searchViewModel.onQueryChange(it) },
+                onSearch = { /* Handled by debounce */ },
+                active = true,
                 onActiveChange = { },
-                placeholder = { Text("Search for products...") },
+                placeholder = { Text("Search Products...") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                modifier = Modifier.fillMaxWidth().padding(16.dp)
-            ) { }
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+            ) {
+                // Search Results Grid
+                if (isLoading) {
+                    Box(modifier = Modifier.fillMaxSize().padding(16.dp).shimmerLoadingAnimation())
+                } else if (searchResults.isNotEmpty()) {
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(2),
+                        contentPadding = PaddingValues(16.dp),
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        items(searchResults) { product ->
+                            ProductListItem(
+                                product = product,
+                                onProductClick = onProductClick,
+                                onAddToCart = { cartViewModel.addToCart(it) }
+                            )
+                        }
+                    }
+                } else if (searchQuery.isNotBlank()) {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                        Text("No results found for \"$searchQuery\"", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
         }
     ) { padding ->
-        Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(16.dp)
-        ) {
-            Text("Trending Categories", style = MaterialTheme.typography.titleMedium)
-            
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Shimmer demonstration for "recent searches" or "categories"
-            repeat(4) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(60.dp)
-                        .padding(bottom = 8.dp)
-                        .shimmerLoadingAnimation()
-                )
+        // This is a placeholder for the "Initial state" (trending items etc.)
+        if (searchQuery.isBlank()) {
+            Box(
+                modifier = modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                contentAlignment = androidx.compose.ui.Alignment.Center
+            ) {
+                Text("Start typing to search KiriCart", style = MaterialTheme.typography.bodyLarge)
             }
         }
     }
