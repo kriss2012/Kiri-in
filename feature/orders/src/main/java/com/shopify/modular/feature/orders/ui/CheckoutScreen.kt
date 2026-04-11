@@ -16,11 +16,16 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.shopify.modular.core.common.viewmodel.CartViewModel
-import com.shopify.modular.core.designsystem.components.PremiumButton
-import com.shopify.modular.core.designsystem.components.ShopifyCard
+import com.shopify.modular.core.common.util.NotificationHelper
+import com.shopify.modular.core.database.dao.NotificationDao
+import com.shopify.modular.core.database.entity.NotificationEntity
+import com.shopify.modular.feature.notifications.ui.NotificationViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 
 enum class CheckoutStep {
     SHIPPING, SUMMARY, PAYMENT
@@ -31,7 +36,12 @@ enum class CheckoutStep {
 fun CheckoutScreen(
     onOrderSuccess: () -> Unit,
     modifier: Modifier = Modifier,
-    cartViewModel: CartViewModel = hiltViewModel()
+    cartViewModel: CartViewModel = hiltViewModel(),
+    notificationDao: NotificationDao = (hiltViewModel<NotificationViewModel>()).javaClass.let { 
+        // We'll use a better way to get the DAO, for now assume it's available via a specific ViewModel or Hilt
+        // Refinement: Using a dedicated OrdersViewModel is cleaner
+        hiltViewModel<OrdersViewModel>()
+    }.notificationDao
 ) {
     var currentStep by remember { mutableStateOf(CheckoutStep.SHIPPING) }
     val totalAmount by cartViewModel.totalAmount.collectAsState()
