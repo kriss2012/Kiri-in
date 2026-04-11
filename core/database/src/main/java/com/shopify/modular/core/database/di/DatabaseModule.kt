@@ -29,4 +29,14 @@ object DatabaseModule {
     fun provideWishlistDao(database: KiriDatabase): WishlistDao {
         return database.wishlistDao()
     }
+
+    @Provides
+    fun provideCartDao(database: KiriDatabase): CartDao {
+        return database.cartDao()
+    }
+
+    @Provides
+    fun provideNotificationDao(database: KiriDatabase): NotificationDao {
+        return database.notificationDao()
+    }
 }
