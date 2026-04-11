@@ -17,6 +17,7 @@ import com.shopify.modular.core.common.model.Product
 import com.shopify.modular.core.common.viewmodel.CartViewModel
 import com.shopify.modular.core.designsystem.animations.shimmerLoadingAnimation
 import com.shopify.modular.feature.catalog.ui.components.ProductListItem
+import com.shopify.modular.feature.wishlist.ui.WishlistViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -24,7 +25,8 @@ fun ProductListScreen(
     onProductClick: (Product) -> Unit,
     modifier: Modifier = Modifier,
     cartViewModel: CartViewModel = hiltViewModel(),
-    catalogViewModel: CatalogViewModel = hiltViewModel()
+    catalogViewModel: CatalogViewModel = hiltViewModel(),
+    wishlistViewModel: WishlistViewModel = hiltViewModel()
 ) {
     val products by catalogViewModel.products.collectAsState()
     val isLoading by catalogViewModel.isLoading.collectAsState()
@@ -85,10 +87,16 @@ fun ProductListScreen(
                     }
                 } else {
                     items(products) { product ->
+                        val isWished by wishlistViewModel.isWished(product.id).collectAsState(initial = false)
                         ProductListItem(
                             product = product,
                             onProductClick = onProductClick,
-                            onAddToCart = { cartViewModel.addToCart(it) }
+                            onAddToCart = { cartViewModel.addToCart(it) },
+                            isWished = isWished,
+                            onWishClick = {
+                                if (isWished) wishlistViewModel.removeFromWishlist(product)
+                                else wishlistViewModel.addToWishlist(product)
+                            }
                         )
                     }
                 }
