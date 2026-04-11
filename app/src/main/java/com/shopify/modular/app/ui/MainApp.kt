@@ -24,6 +24,7 @@ import com.shopify.modular.feature.cart.ui.CartScreen
 import com.shopify.modular.feature.profile.ui.ProfileScreen
 import com.shopify.modular.feature.orders.ui.CheckoutScreen
 import com.shopify.modular.feature.orders.ui.OrderSuccessScreen
+import com.shopify.modular.feature.notifications.ui.NotificationScreen
 
 sealed class Screen(val route: String, val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector? = null) {
     object Splash : Screen("splash", "Splash")
@@ -35,6 +36,7 @@ sealed class Screen(val route: String, val title: String, val icon: androidx.com
     object Profile : Screen("profile", "Profile", Icons.Default.Person)
     object Checkout : Screen("checkout", "Checkout")
     object OrderSuccess : Screen("order_success", "Success")
+    object Notifications : Screen("notifications", "Notifications", Icons.Default.Notifications)
 }
 
 @Composable
@@ -105,7 +107,10 @@ fun MainApp(
                 )
             }
             composable(Screen.Home.route) {
-                ProductListScreen(onProductClick = { /* Navigate to Details */ })
+                ProductListScreen(
+                    onProductClick = { /* Navigate to Details */ },
+                    onNotificationClick = { navController.navigate(Screen.Notifications.route) }
+                )
             }
             composable(Screen.Search.route) {
                 SearchScreen(onProductClick = { /* Navigate to Details */ })
@@ -138,6 +143,9 @@ fun MainApp(
                         popUpTo(Screen.Home.route) { inclusive = true }
                     }
                 })
+            }
+            composable(Screen.Notifications.route) {
+                NotificationScreen()
             }
         }
     }
