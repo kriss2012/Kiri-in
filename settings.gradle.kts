@@ -1,0 +1,33 @@
+rootProject.name = "ShopifyModularMonolith"
+
+// Core Modules
+include(":app")
+include(":core:common")
+include(":core:designsystem")
+include(":core:network")
+include(":core:database")
+
+// Feature Modules
+include(":feature:auth")
+include(":feature:catalog")
+include(":feature:cart")
+include(":feature:orders")
+include(":feature:profile")
+include(":feature:splash")
+include(":feature:search")
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}

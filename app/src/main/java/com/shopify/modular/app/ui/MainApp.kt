@@ -1,0 +1,119 @@
+package com.shopify.modular.app.ui
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.shopify.modular.core.common.viewmodel.CartViewModel
+import com.shopify.modular.feature.catalog.ui.ProductListScreen
+import com.shopify.modular.feature.auth.ui.LoginScreen
+import com.shopify.modular.feature.splash.ui.SplashScreen
+import com.shopify.modular.feature.search.ui.SearchScreen
+import com.shopify.modular.feature.cart.ui.CartScreen
+import com.shopify.modular.feature.profile.ui.ProfileScreen
+
+sealed class Screen(val route: String, val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector? = null) {
+    object Splash : Screen("splash", "Splash")
+    object Login : Screen("login", "Login")
+    object Home : Screen("home", "Home", Icons.Default.Home)
+    object Search : Screen("search", "Search", Icons.Default.Search)
+    object Cart : Screen("cart", "Cart", Icons.Default.ShoppingCart)
+    object Profile : Screen("profile", "Profile", Icons.Default.Person)
+}
+
+@Composable
+fun MainApp(
+    cartViewModel: CartViewModel = hiltViewModel()
+) {
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+    
+    val cartItems by cartViewModel.cartItems.collectAsState()
+    val cartCount = cartItems.size
+
+    val bottomNavItems = listOf(Screen.Home, Screen.Search, Screen.Cart, Screen.Profile)
+
+    Scaffold(
+        bottomBar = {
+            if (currentRoute in bottomNavItems.map { it.route }) {
+                NavigationBar {
+                    bottomNavItems.forEach { screen ->
+                        NavigationBarItem(
+                            icon = { 
+                                BadgedBox(
+                                    badge = {
+                                        if (screen == Screen.Cart && cartCount > 0) {
+                                            Badge { Text(cartCount.toString()) }
+                                        }
+                                    }
+                                ) {
+                                    Icon(screen.icon!!, contentDescription = screen.title)
+                                }
+                            },
+                            label = { Text(screen.title) },
+                            selected = currentRoute == screen.route,
+                            onClick = {
+                                navController.navigate(screen.route) {
+                                    popUpTo(Screen.Home.route) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            }
+                        )
+                    }
+                NavigationBar}
+            }
+        }
+    ) { padding ->
+        NavHost(
+            navController = navController,
+            startDestination = Screen.Splash.route,
+            modifier = Modifier.padding(padding)
+        ) {
+            composable(Screen.Splash.route) {
+                SplashScreen(onTimeout = {
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(Screen.Splash.route) { inclusive = true }
+                    }
+                })
+            }
+            composable(Screen.Login.route) {
+                LoginScreen(
+                    onLoginSuccess = {
+                        navController.navigate(Screen.Home.route) {
+                            popUpTo(Screen.Login.route) { inclusive = true }
+                        }
+                    },
+                    onSignupClick = { /* Navigate to Signup */ }
+                )
+            }
+            composable(Screen.Home.route) {
+                ProductListScreen(onProductClick = { /* Navigate to Details */ })
+            }
+            composable(Screen.Search.route) {
+                SearchScreen()
+            }
+            composable(Screen.Cart.route) {
+                CartScreen(onCheckoutClick = { /* Final Checkout */ })
+            }
+            composable(Screen.Profile.route) {
+                ProfileScreen(onLogoutClick = {
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(Screen.Home.route) { inclusive = true }
+                    }
+                })
+            }
+        }
+    }
+}
