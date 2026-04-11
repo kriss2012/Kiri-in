@@ -5,7 +5,24 @@ const router = express.Router();
 
 // GET /api/v1/products
 router.get('/products', (req: Request, res: Response) => {
-    res.json(products);
+    const { search, category } = req.query;
+    let filteredProducts = [...products];
+
+    if (search) {
+        const query = search.toString().toLowerCase();
+        filteredProducts = filteredProducts.filter(p => 
+            p.name.toLowerCase().includes(query) || 
+            p.description.toLowerCase().includes(query)
+        );
+    }
+
+    if (category) {
+        filteredProducts = filteredProducts.filter(p => 
+            p.category.toLowerCase() === category.toString().toLowerCase()
+        );
+    }
+
+    res.json(filteredProducts);
 });
 
 // GET /api/v1/products/:id
