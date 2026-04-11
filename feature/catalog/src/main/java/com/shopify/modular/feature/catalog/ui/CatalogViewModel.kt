@@ -22,14 +22,22 @@ class CatalogViewModel @Inject constructor(
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
+    private val _selectedCategory = MutableStateFlow<String?>(null)
+    val selectedCategory: StateFlow<String?> = _selectedCategory.asStateFlow()
+
     init {
+        loadProducts()
+    }
+
+    fun setCategory(category: String?) {
+        _selectedCategory.value = category
         loadProducts()
     }
 
     fun loadProducts() {
         viewModelScope.launch {
             _isLoading.value = true
-            _products.value = repository.getProducts()
+            _products.value = repository.getProducts(category = _selectedCategory.value)
             _isLoading.value = false
         }
     }
