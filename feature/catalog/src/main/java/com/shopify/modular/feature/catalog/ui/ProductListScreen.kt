@@ -1,9 +1,12 @@
 package com.shopify.modular.feature.catalog.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -25,6 +28,9 @@ fun ProductListScreen(
 ) {
     val products by catalogViewModel.products.collectAsState()
     val isLoading by catalogViewModel.isLoading.collectAsState()
+    val selectedCategory by catalogViewModel.selectedCategory.collectAsState()
+
+    val categories = listOf("All", "Footwear", "Electronics", "Fashion", "Audio", "Mobile")
 
     Scaffold(
         topBar = {
@@ -38,33 +44,53 @@ fun ProductListScreen(
             )
         }
     ) { padding ->
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            contentPadding = PaddingValues(
-                start = 8.dp,
-                end = 8.dp,
-                top = padding.calculateTopPadding() + 8.dp,
-                bottom = padding.calculateBottomPadding() + 8.dp
-            ),
-            modifier = modifier.fillMaxSize()
-        ) {
-            if (isLoading) {
-                items(6) {
-                    Box(
-                        modifier = Modifier
-                            .padding(8.dp)
-                            .fillMaxWidth()
-                            .height(240.dp)
-                            .shimmerLoadingAnimation()
+        Column(modifier = modifier.padding(top = padding.calculateTopPadding())) {
+            // Category Ribbon
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(categories) { category ->
+                    val isSelected = (category == "All" && selectedCategory == null) || (category == selectedCategory)
+                    FilterChip(
+                        selected = isSelected,
+                        onClick = { 
+                            catalogViewModel.setCategory(if (category == "All") null else category)
+                        },
+                        label = { Text(category) },
+                        shape = RoundedCornerShape(16.dp)
                     )
                 }
-            } else {
-                items(products) { product ->
-                    ProductListItem(
-                        product = product,
-                        onProductClick = onProductClick,
-                        onAddToCart = { cartViewModel.addToCart(it) }
-                    )
+            }
+
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                contentPadding = PaddingValues(
+                    start = 8.dp,
+                    end = 8.dp,
+                    top = 8.dp,
+                    bottom = padding.calculateBottomPadding() + 8.dp
+                ),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                if (isLoading) {
+                    items(6) {
+                        Box(
+                            modifier = Modifier
+                                .padding(8.dp)
+                                .fillMaxWidth()
+                                .height(240.dp)
+                                .shimmerLoadingAnimation()
+                        )
+                    }
+                } else {
+                    items(products) { product ->
+                        ProductListItem(
+                            product = product,
+                            onProductClick = onProductClick,
+                            onAddToCart = { cartViewModel.addToCart(it) }
+                        )
+                    }
                 }
             }
         }
