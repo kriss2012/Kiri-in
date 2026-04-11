@@ -1,7 +1,7 @@
 package com.shopify.modular.app.ui
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
@@ -18,6 +18,7 @@ import com.shopify.modular.core.common.viewmodel.CartViewModel
 import com.shopify.modular.feature.catalog.ui.ProductListScreen
 import com.shopify.modular.feature.auth.ui.LoginScreen
 import com.shopify.modular.feature.splash.ui.SplashScreen
+import com.shopify.modular.feature.wishlist.ui.WishlistScreen
 import com.shopify.modular.feature.search.ui.SearchScreen
 import com.shopify.modular.feature.cart.ui.CartScreen
 import com.shopify.modular.feature.profile.ui.ProfileScreen
@@ -27,6 +28,7 @@ sealed class Screen(val route: String, val title: String, val icon: androidx.com
     object Login : Screen("login", "Login")
     object Home : Screen("home", "Home", Icons.Default.Home)
     object Search : Screen("search", "Search", Icons.Default.Search)
+    object Wishlist : Screen("wishlist", "Wishlist", Icons.Default.Favorite)
     object Cart : Screen("cart", "Cart", Icons.Default.ShoppingCart)
     object Profile : Screen("profile", "Profile", Icons.Default.Person)
 }
@@ -42,7 +44,7 @@ fun MainApp(
     val cartItems by cartViewModel.cartItems.collectAsState()
     val cartCount = cartItems.size
 
-    val bottomNavItems = listOf(Screen.Home, Screen.Search, Screen.Cart, Screen.Profile)
+    val bottomNavItems = listOf(Screen.Home, Screen.Search, Screen.Wishlist, Screen.Cart, Screen.Profile)
 
     Scaffold(
         bottomBar = {
@@ -72,7 +74,7 @@ fun MainApp(
                             }
                         )
                     }
-                NavigationBar}
+                }
             }
         }
     ) { padding ->
@@ -102,7 +104,10 @@ fun MainApp(
                 ProductListScreen(onProductClick = { /* Navigate to Details */ })
             }
             composable(Screen.Search.route) {
-                SearchScreen()
+                SearchScreen(onProductClick = { /* Navigate to Details */ })
+            }
+            composable(Screen.Wishlist.route) {
+                WishlistScreen(onProductClick = { /* Navigate to Details */ })
             }
             composable(Screen.Cart.route) {
                 CartScreen(onCheckoutClick = { /* Final Checkout */ })
