@@ -22,6 +22,8 @@ import com.shopify.modular.feature.wishlist.ui.WishlistScreen
 import com.shopify.modular.feature.search.ui.SearchScreen
 import com.shopify.modular.feature.cart.ui.CartScreen
 import com.shopify.modular.feature.profile.ui.ProfileScreen
+import com.shopify.modular.feature.orders.ui.CheckoutScreen
+import com.shopify.modular.feature.orders.ui.OrderSuccessScreen
 
 sealed class Screen(val route: String, val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector? = null) {
     object Splash : Screen("splash", "Splash")
@@ -31,6 +33,8 @@ sealed class Screen(val route: String, val title: String, val icon: androidx.com
     object Wishlist : Screen("wishlist", "Wishlist", Icons.Default.Favorite)
     object Cart : Screen("cart", "Cart", Icons.Default.ShoppingCart)
     object Profile : Screen("profile", "Profile", Icons.Default.Person)
+    object Checkout : Screen("checkout", "Checkout")
+    object OrderSuccess : Screen("order_success", "Success")
 }
 
 @Composable
@@ -110,7 +114,23 @@ fun MainApp(
                 WishlistScreen(onProductClick = { /* Navigate to Details */ })
             }
             composable(Screen.Cart.route) {
-                CartScreen(onCheckoutClick = { /* Final Checkout */ })
+                CartScreen(onCheckoutClick = { 
+                    navController.navigate(Screen.Checkout.route)
+                })
+            }
+            composable(Screen.Checkout.route) {
+                CheckoutScreen(onOrderSuccess = {
+                    navController.navigate(Screen.OrderSuccess.route) {
+                        popUpTo(Screen.Home.route)
+                    }
+                })
+            }
+            composable(Screen.OrderSuccess.route) {
+                OrderSuccessScreen(onContinueShopping = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Home.route) { inclusive = true }
+                    }
+                })
             }
             composable(Screen.Profile.route) {
                 ProfileScreen(onLogoutClick = {
