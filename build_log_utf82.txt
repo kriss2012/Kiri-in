@@ -1,0 +1,105 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+[Incubating] Problems report is available at: file:///D:/Kiri-in/build/reports/problems/problems-report.html
+gradle : 
+At line:1 char:1
++ gradle assembleRelease 
+--no-daemon "-Dorg.gradle.
+jvmargs=-Xmx2048m -X ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (:  
+  String) [], RemoteExc   
+ eption
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+FAILURE: Build completed 
+with 2 failures.
+
+1: Task failed with an 
+exception.
+-----------
+* What went wrong:
+A problem occurred 
+configuring project 
+':app'.
+> Failed to notify 
+project evaluation 
+listener.
+   > 'org.gradle.api.file.
+FileCollection org.gradle.
+api.artifacts.Configuratio
+n.fileCollection(org.gradl
+e.api.specs.Spec)'
+
+* Try:
+> Run with --stacktrace 
+option to get the stack 
+trace.
+> Run with --info or 
+--debug option to get 
+more log output.
+> Run with --scan to get 
+full insights from a 
+Build Scan (powered by 
+Develocity).
+> Get more help at 
+https://help.gradle.org.
+==========================
+==========================
+==========================
+
+2: Task failed with an 
+exception.
+-----------
+* What went wrong:
+Failed to query the value 
+of property 'buildFlowServ
+iceProperty'.
+> Could not isolate value 
+org.jetbrains.kotlin.gradl
+e.plugin.statistics.BuildF
+lowService$Parameters_Deco
+rated@4c1fb883 of type Bui
+ldFlowService.Parameters
+   > A problem occurred 
+configuring project 
+':app'.
+      > Failed to notify 
+project evaluation 
+listener.
+         > 'org.gradle.api
+.file.FileCollection org.g
+radle.api.artifacts.Config
+uration.fileCollection(org
+.gradle.api.specs.Spec)'
+
+* Try:
+> Run with --stacktrace 
+option to get the stack 
+trace.
+> Run with --info or 
+--debug option to get 
+more log output.
+> Run with --scan to get 
+full insights from a 
+Build Scan (powered by 
+Develocity).
+> Get more help at 
+https://help.gradle.org.
+==========================
+==========================
+==========================
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 40s
