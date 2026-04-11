@@ -9,14 +9,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -161,7 +159,35 @@ fun ShippingStep(
         OutlinedTextField(value = zipCode, onValueChange = { zipCode = it }, label = { Text("Zip Code") }, modifier = Modifier.fillMaxWidth())
         
         Spacer(modifier = Modifier.height(16.dp))
-        PremiumButton(text = "Continue to Summary", onClick = onNext)
+
+        // Delivery Zone Feedback
+        detectedAddress?.let {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+            ) {
+                Icon(
+                    imageVector = if (it.isEligible) Icons.Default.CheckCircle else Icons.Default.Error,
+                    contentDescription = null,
+                    tint = if (it.isEligible) Color(0xFF4CAF50) else MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = if (it.isEligible) "You are in our delivery zone!" else "Sorry, we only deliver within 10km of Pachora.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (it.isEligible) Color(0xFF4CAF50) else MaterialTheme.colorScheme.error
+                )
+            }
+        }
+
+        val canContinue = street.isNotBlank() && city.isNotBlank() && (detectedAddress == null || detectedAddress.isEligible)
+
+        PremiumButton(
+            text = "Continue to Summary",
+            onClick = onNext,
+            enabled = canContinue
+        )
     }
 }
 
