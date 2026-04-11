@@ -8,7 +8,10 @@ import retrofit2.http.Path
 
 interface KiriApiService {
     @GET("products")
-    suspend fun getProducts(): List<Product>
+    suspend fun getProducts(
+        @Query("search") search: String? = null,
+        @Query("category") category: String? = null
+    ): List<Product>
 
     @GET("products/{id}")
     suspend fun getProductById(@Path("id") id: String): Product
