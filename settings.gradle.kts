@@ -16,6 +16,7 @@ include(":feature:profile")
 include(":feature:splash")
 include(":feature:search")
 include(":feature:wishlist")
+include(":feature:notifications")
 
 pluginManagement {
     repositories {
