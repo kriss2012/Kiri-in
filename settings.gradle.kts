@@ -1,4 +1,5 @@
 rootProject.name = "ShopifyModularMonolith"
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 // Core Modules
 include(":app")
