@@ -17,8 +17,8 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent)
 object NetworkModule {
     
-    // For Android Emulator, 10.0.2.2 points to localhost of the machine
-    private const val BASE_URL = "http://10.0.2.2:3000/api/v1/"
+    // Production URL (Render)
+    private const val BASE_URL = "https://kiricar-backend-30su.onrender.com/api/v1/"
 
     @Provides
     @Singleton
