@@ -19,7 +19,7 @@ import androidx.compose.material.icons.filled.Remove
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.shopify.modular.core.common.viewmodel.CartViewModel
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
