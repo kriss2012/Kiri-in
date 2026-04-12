@@ -14,4 +14,13 @@ subprojects {
             freeCompilerArgs += "-opt-in=kotlinx.serialization.ExperimentalSerializationApi"
         }
     }
+
+    configurations.all {
+        resolutionStrategy {
+            force("androidx.compose.runtime:runtime:1.5.4")
+            force("androidx.compose.ui:ui-geometry:1.5.4")
+            force("androidx.compose.ui:ui-unit:1.5.4")
+            force("androidx.compose.foundation:foundation-layout:1.5.4")
+        }
+    }
 }
