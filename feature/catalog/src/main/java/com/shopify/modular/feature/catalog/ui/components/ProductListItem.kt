@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.shopify.modular.core.common.model.Product
-import com.shopify.modular.core.designsystem.components.ShopifyCard
+import com.shopify.modular.core.designsystem.components.KiriCard
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -42,7 +42,7 @@ fun ProductListItem(
     )
     val scope = rememberCoroutineScope()
 
-    ShopifyCard(
+    KiriCard(
         modifier = modifier
             .padding(8.dp)
             .clickable { onProductClick(product) }
