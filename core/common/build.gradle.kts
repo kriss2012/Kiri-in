@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shopify.modular.core.common"
+    namespace = "com.kiri.in.core.common"
     compileSdk = 34
     defaultConfig {
         minSdk = 24
