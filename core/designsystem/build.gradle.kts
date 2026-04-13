@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shopify.modular.core.designsystem"
+    namespace = "com.kiri.in.core.designsystem"
     compileSdk = 34
 
     defaultConfig {
