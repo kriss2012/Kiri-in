@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kiri.in.feature.splash"
+    namespace = "com.kiri_in.feature.splash"
     compileSdk = 34
     defaultConfig { minSdk = 24 }
 }
