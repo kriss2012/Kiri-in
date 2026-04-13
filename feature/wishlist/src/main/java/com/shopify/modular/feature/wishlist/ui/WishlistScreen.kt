@@ -11,7 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.shopify.modular.core.common.model.Product
-import com.shopify.modular.feature.catalog.ui.components.ProductListItem
+import com.shopify.modular.core.designsystem.product.ProductListItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
