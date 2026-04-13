@@ -11,7 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.shopify.modular.core.common.model.Product
 import com.shopify.modular.core.designsystem.components.PremiumButton
-import com.shopify.modular.core.designsystem.components.ShopifyCard
+import com.shopify.modular.core.designsystem.components.KiriCard
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -54,7 +54,7 @@ fun CartScreen(
                 ) {
                     items(cartItems) { product ->
                         val qty = quantities[product.id] ?: 1
-                        ShopifyCard {
+                        KiriCard {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier.fillMaxWidth().padding(8.dp)
@@ -78,7 +78,7 @@ fun CartScreen(
                     }
                 }
 
-                ShopifyCard(
+                KiriCard(
                     modifier = Modifier.padding(16.dp),
                     containerColor = MaterialTheme.colorScheme.surfaceVariant
                 ) {
