@@ -1,4 +1,4 @@
-rootProject.name = "ShopifyModularMonolith"
+rootProject.name = "KiriInStandard"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 // Core Modules
