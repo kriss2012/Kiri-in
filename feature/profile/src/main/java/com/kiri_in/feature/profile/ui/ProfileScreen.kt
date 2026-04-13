@@ -9,6 +9,10 @@ import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -72,22 +76,22 @@ fun ProfileScreen(
             KiriProfileCard {
                 Column {
                     ProfileMenuItem(text = "My Orders", icon = Icons.Default.Settings)
-                    Divider(modifier = Modifier.padding(vertical = 4.dp))
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                     ProfileMenuItem(
                         text = "About Kiri-in",
                         onClick = { showAboutDialog = true }
                     )
-                    Divider(modifier = Modifier.padding(vertical = 4.dp))
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                     ProfileMenuItem(
                         text = "Privacy Policy",
                         onClick = { uriHandler.openUri("https://kiri-in.example/privacy") }
                     )
-                    Divider(modifier = Modifier.padding(vertical = 4.dp))
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                     ProfileMenuItem(
                         text = "Terms of Service",
                         onClick = { uriHandler.openUri("https://kiri-in.example/terms") }
                     )
-                    Divider(modifier = Modifier.padding(vertical = 4.dp))
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                     ProfileMenuItem(
                         text = "Help & Support",
                         onClick = { uriHandler.openUri("https://kiri-in.example/support") }
