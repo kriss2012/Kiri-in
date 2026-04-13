@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.shopify.modular"
+    namespace = "com.kiri.in"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.shopify.modular"
+        applicationId = "com.kiri.in"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
