@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kiri.in.feature.wishlist"
+    namespace = "com.kiri_in.feature.wishlist"
     compileSdk = 34
 
     defaultConfig {
