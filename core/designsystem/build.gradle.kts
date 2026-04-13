@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kiri.in.core.designsystem"
+    namespace = "com.kiri_in.core.designsystem"
     compileSdk = 34
 
     defaultConfig {
