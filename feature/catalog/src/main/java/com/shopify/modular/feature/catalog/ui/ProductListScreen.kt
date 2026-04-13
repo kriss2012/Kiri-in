@@ -16,9 +16,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.shopify.modular.core.common.model.Product
-import com.shopify.modular.core.common.viewmodel.CartViewModel
+import com.shopify.modular.feature.cart.ui.CartViewModel
 import com.shopify.modular.core.designsystem.animations.shimmerLoadingAnimation
-import com.shopify.modular.feature.catalog.ui.components.ProductListItem
+import com.shopify.modular.core.designsystem.product.ProductListItem
 import com.shopify.modular.feature.wishlist.ui.WishlistViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,7 +41,7 @@ fun ProductListScreen(
         topBar = {
             TopAppBar(
                 title = { 
-                    Text("Shopify Store", fontWeight = FontWeight.Bold) 
+                    Text("Kiri-in", fontWeight = FontWeight.Bold) 
                 },
                 actions = {
                     IconButton(onClick = onNotificationClick) {
