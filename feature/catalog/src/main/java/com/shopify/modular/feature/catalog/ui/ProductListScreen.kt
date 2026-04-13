@@ -49,7 +49,9 @@ fun ProductListScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
+                    containerColor = com.shopify.modular.core.designsystem.theme.KiriNavy,
+                    titleContentColor = Color.White,
+                    actionIconContentColor = Color.White
                 )
             )
         }
