@@ -3,6 +3,7 @@ package com.shopify.modular.feature.orders.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.shopify.modular.core.common.util.LocationHelper
+import com.shopify.modular.core.common.util.NotificationHelper
 import com.shopify.modular.core.database.dao.NotificationDao
 import com.shopify.modular.core.database.entity.NotificationEntity
 import dagger.hilt.android.lifecycle.HiltViewModel
