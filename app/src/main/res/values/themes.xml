@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.ShopifyModularMonolith" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.KiriIn" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/purple_500</item>
     </style>
     <color name="purple_500">#FF6200EE</color>
