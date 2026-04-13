@@ -62,16 +62,31 @@ fun ProductListScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(categories) { category ->
-                    val isSelected = (category == "All" && selectedCategory == null) || (category == selectedCategory)
-                    FilterChip(
-                        selected = isSelected,
-                        onClick = { 
-                            catalogViewModel.setCategory(if (category == "All") null else category)
-                        },
-                        label = { Text(category) },
-                        shape = RoundedCornerShape(16.dp)
-                    )
+                if (isLoading) {
+                    items(5) {
+                        Box(
+                            modifier = Modifier
+                                .width(80.dp)
+                                .height(32.dp)
+                                .shimmerLoadingAnimation(shape = RoundedCornerShape(16.dp))
+                        )
+                    }
+                } else {
+                    items(categories) { category ->
+                        val isSelected = (category == "All" && selectedCategory == null) || (category == selectedCategory)
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = { 
+                                catalogViewModel.setCategory(if (category == "All") null else category)
+                            },
+                            label = { Text(category) },
+                            shape = RoundedCornerShape(16.dp),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = com.shopify.modular.core.designsystem.theme.KiriEmerald,
+                                selectedLabelColor = Color.White
+                            )
+                        )
+                    }
                 }
             }
 
