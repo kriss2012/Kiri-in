@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kiri.in.feature.cart"
+    namespace = "com.kiri_in.feature.cart"
     compileSdk = 34
 
     defaultConfig {
