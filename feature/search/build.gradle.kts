@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kiri.in.feature.search"
+    namespace = "com.kiri_in.feature.search"
     compileSdk = 34
 
     defaultConfig {
