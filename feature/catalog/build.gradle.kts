@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shopify.modular.feature.catalog"
+    namespace = "com.kiri.in.feature.catalog"
     compileSdk = 34
 
     defaultConfig {
