@@ -19,9 +19,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.shopify.modular.core.common.viewmodel.CartViewModel
 import com.shopify.modular.core.designsystem.components.PremiumButton
 import com.shopify.modular.core.designsystem.components.ShopifyCard
+import com.shopify.modular.feature.cart.ui.CartViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -192,10 +192,13 @@ fun ShippingStep(
 
         PremiumButton(
             text = "Continue to Summary",
-            onClick = onNext,
-            enabled = canContinue
+            onClick = onNext
         )
     }
+}
+
+enum class CheckoutStep {
+    SHIPPING, SUMMARY, PAYMENT
 }
 
 @Composable
