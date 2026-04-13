@@ -8,9 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = ShopifyGreenPrimary,
-    secondary = DeepIndigo,
-    tertiary = PremiumGold,
+    primary = KiriEmerald,
+    secondary = KiriIndigo,
+    tertiary = KiriGold,
     background = DarkBackground,
     surface = DarkSurface,
     onPrimary = Color.White,
@@ -20,19 +20,19 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = ShopifyGreenPrimary,
-    secondary = DeepIndigo,
-    tertiary = PremiumGold,
-    background = ShopifyWhite,
+    primary = KiriEmerald,
+    secondary = KiriIndigo,
+    tertiary = KiriGold,
+    background = KiriWhite,
     surface = Color.White,
     onPrimary = Color.White,
-    onBackground = ShopifyBlack,
-    onSurface = ShopifyBlack,
+    onBackground = KiriNavy,
+    onSurface = KiriNavy,
     onSecondary = Color.White
 )
 
 @Composable
-fun ShopifyTheme(
+fun KiriInTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
@@ -43,7 +43,7 @@ fun ShopifyTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = ShopifyTypography,
+        typography = KiriTypography,
         content = content
     )
 }
