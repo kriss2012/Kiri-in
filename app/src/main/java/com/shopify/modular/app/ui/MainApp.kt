@@ -52,7 +52,10 @@ fun MainApp(
 
     val bottomNavItems = listOf(Screen.Home, Screen.Search, Screen.Wishlist, Screen.Cart, Screen.Profile)
 
+    val snackbarHostState = remember { SnackbarHostState() }
+
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (currentRoute in bottomNavItems.map { it.route }) {
                 NavigationBar {
@@ -66,7 +69,10 @@ fun MainApp(
                                         }
                                     }
                                 ) {
-                                    Icon(screen.icon!!, contentDescription = screen.title)
+                                    Icon(
+                                        imageVector = screen.icon!!, 
+                                        contentDescription = "Navigate to ${screen.title}"
+                                    )
                                 }
                             },
                             label = { Text(screen.title) },
