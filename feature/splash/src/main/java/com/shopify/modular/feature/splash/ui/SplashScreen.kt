@@ -37,54 +37,82 @@ fun SplashScreen(
         label = "scale"
     )
 
+    val splashAlpha = remember { Animatable(0f) }
+    val madeIconAlpha = remember { Animatable(0f) }
+
     LaunchedEffect(Unit) {
-        delay(2500) // 2.5 seconds splash
+        splashAlpha.animateTo(1f, animationSpec = tween(1500))
+        delay(500)
+        madeIconAlpha.animateTo(1f, animationSpec = tween(1000))
+        delay(1000)
         onTimeout()
     }
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(Color.White, ShopifyWhite))),
+            .background(Brush.verticalGradient(com.shopify.modular.core.designsystem.theme.SplashGradient)),
         contentAlignment = Alignment.Center
     ) {
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxSize()
         ) {
-            // Placeholder for Logo (using a stylized 'K')
+            // Main Logo
             Box(
                 modifier = Modifier
-                    .size(120.dp)
+                    .size(180.dp)
                     .scale(scale)
-                    .background(
-                        brush = Brush.linearGradient(PremiumGradient),
-                        shape = MaterialTheme.shapes.large
-                    ),
+                    .alpha(splashAlpha.value),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "K",
-                    color = Color.White,
-                    fontSize = 64.sp,
-                    fontWeight = FontWeight.Black
+                // We assume R.drawable.kiri_logo exists in the designsystem module
+                Image(
+                    painter = painterResource(id = com.shopify.modular.core.designsystem.R.drawable.kiri_logo),
+                    contentDescription = "Kiri-in Logo",
+                    modifier = Modifier.fillMaxSize()
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
             Text(
-                text = "KiriCart",
+                text = "Kiri-in",
                 style = MaterialTheme.typography.displayLarge,
-                brush = Brush.linearGradient(PremiumGradient),
-                fontWeight = FontWeight.Bold
+                brush = Brush.linearGradient(com.shopify.modular.core.designsystem.theme.KiriBrandGradient),
+                fontWeight = FontWeight.Black,
+                modifier = Modifier.alpha(splashAlpha.value)
             )
 
-            Spacer(modifier = Modifier.height(48.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            Text(
+                text = "Premium E-Commerce",
+                style = MaterialTheme.typography.bodyLarge,
+                color = com.shopify.modular.core.designsystem.theme.KiriGray,
+                modifier = Modifier.alpha(splashAlpha.value)
+            )
+        }
 
-            CircularProgressIndicator(
-                color = MaterialTheme.colorScheme.primary,
-                strokeWidth = 3.dp,
-                modifier = Modifier.size(32.dp)
+        // Footer: Made in India Badge
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 64.dp)
+                .alpha(madeIconAlpha.value),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Image(
+                painter = painterResource(id = com.shopify.modular.core.designsystem.R.drawable.made_in_india),
+                contentDescription = "Made in India",
+                modifier = Modifier.size(60.dp)
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Made with Pride",
+                style = MaterialTheme.typography.labelSmall,
+                color = com.shopify.modular.core.designsystem.theme.KiriGray
             )
         }
     }
