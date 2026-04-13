@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shopify.modular.feature.notifications"
+    namespace = "com.kiri.in.feature.notifications"
     compileSdk = 34
 
     defaultConfig {
