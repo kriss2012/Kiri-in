@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kiri.in.core.network"
+    namespace = "com.kiri_in.core.network"
     compileSdk = 34
     defaultConfig { minSdk = 24 }
 
