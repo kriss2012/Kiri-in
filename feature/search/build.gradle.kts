@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shopify.modular.feature.search"
+    namespace = "com.kiri.in.feature.search"
     compileSdk = 34
 
     defaultConfig {
