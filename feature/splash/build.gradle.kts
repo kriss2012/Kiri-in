@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shopify.modular.feature.splash"
+    namespace = "com.kiri.in.feature.splash"
     compileSdk = 34
     defaultConfig { minSdk = 24 }
 }
