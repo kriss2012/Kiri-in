@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kiri.in.feature.auth"
+    namespace = "com.kiri_in.feature.auth"
     compileSdk = 34
 
     defaultConfig {
