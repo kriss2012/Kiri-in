@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shopify.modular.feature.wishlist"
+    namespace = "com.kiri.in.feature.wishlist"
     compileSdk = 34
 
     defaultConfig {
