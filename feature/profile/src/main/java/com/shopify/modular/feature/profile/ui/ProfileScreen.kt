@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -64,22 +65,116 @@ fun ProfileScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            ShopifyCard {
+            val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+
+            var showAboutDialog by remember { mutableStateOf(false) }
+
+            KiriProfileCard {
                 Column {
-                    Text("My Orders", fontWeight = FontWeight.SemiBold)
-                    Divider(modifier = Modifier.padding(vertical = 8.dp))
-                    Text("Shipping Address")
-                    Divider(modifier = Modifier.padding(vertical = 8.dp))
-                    Text("Payment Methods")
+                    ProfileMenuItem(text = "My Orders", icon = Icons.Default.Settings)
+                    Divider(modifier = Modifier.padding(vertical = 4.dp))
+                    ProfileMenuItem(
+                        text = "About Kiri-in",
+                        onClick = { showAboutDialog = true }
+                    )
+                    Divider(modifier = Modifier.padding(vertical = 4.dp))
+                    ProfileMenuItem(
+                        text = "Privacy Policy",
+                        onClick = { uriHandler.openUri("https://kiri-in.example/privacy") }
+                    )
+                    Divider(modifier = Modifier.padding(vertical = 4.dp))
+                    ProfileMenuItem(
+                        text = "Terms of Service",
+                        onClick = { uriHandler.openUri("https://kiri-in.example/terms") }
+                    )
+                    Divider(modifier = Modifier.padding(vertical = 4.dp))
+                    ProfileMenuItem(
+                        text = "Help & Support",
+                        onClick = { uriHandler.openUri("https://kiri-in.example/support") }
+                    )
                 }
             }
 
+            if (showAboutDialog) {
+                AlertDialog(
+                    onDismissRequest = { showAboutDialog = false },
+                    title = { Text("About Kiri-in") },
+                    text = {
+                        Column {
+                            Text("Version: 1.0.0")
+                            Text("Developed by Kiri Org")
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text("Premium E-Commerce Platform designed for India.")
+                        }
+                    },
+                    confirmButton = {
+                        TextButton(onClick = { showAboutDialog = false }) {
+                            Text("Close")
+                        }
+                    }
+                )
+            }
+
             Spacer(modifier = Modifier.weight(1f))
+            
+            Text(
+                text = "Version 1.0.0 (Kiri-in)",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
 
             PremiumButton(
                 text = "Logout",
                 onClick = onLogoutClick
             )
+        }
+    }
+}
+
+@Composable
+fun ProfileMenuItem(
+    text: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+    onClick: () -> Unit = {}
+) {
+    TextButton(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(0.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (icon != null) {
+                Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                Spacer(modifier = Modifier.width(12.dp))
+            }
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            Icon(
+                imageVector = androidx.compose.material.icons.filled.KeyboardArrowRight,
+                contentDescription = "Navigate to $text",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+fun KiriProfileCard(content: @Composable () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+    ) {
+        Box(modifier = Modifier.padding(16.dp)) {
+            content()
         }
     }
 }
