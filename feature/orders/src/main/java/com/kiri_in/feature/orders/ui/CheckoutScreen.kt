@@ -213,7 +213,7 @@ fun SummaryStep(total: Double, onNext: () -> Unit) {
             Text("Shipping")
             Text("Free", color = MaterialTheme.colorScheme.primary)
         }
-        HorizontalDivider(Modifier.padding(vertical = 8.dp))
+        Divider(Modifier.padding(vertical = 8.dp))
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
             Text("Grand Total", fontWeight = FontWeight.ExtraBold)
             Text("₹$total", fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
