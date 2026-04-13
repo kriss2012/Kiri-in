@@ -20,7 +20,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kiri_in.core.designsystem.components.PremiumButton
-import com.kiri_in.core.designsystem.components.KiriCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,17 +80,17 @@ fun ProfileScreen(
                         text = "About Kiri-in",
                         onClick = { showAboutDialog = true }
                     )
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                    Divider(modifier = Modifier.padding(vertical = 4.dp))
                     ProfileMenuItem(
                         text = "Privacy Policy",
                         onClick = { uriHandler.openUri("https://kiri-in.example/privacy") }
                     )
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                    Divider(modifier = Modifier.padding(vertical = 4.dp))
                     ProfileMenuItem(
                         text = "Terms of Service",
                         onClick = { uriHandler.openUri("https://kiri-in.example/terms") }
                     )
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                    Divider(modifier = Modifier.padding(vertical = 4.dp))
                     ProfileMenuItem(
                         text = "Help & Support",
                         onClick = { uriHandler.openUri("https://kiri-in.example/support") }
