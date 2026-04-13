@@ -75,7 +75,7 @@ fun SearchScreen(
                     .padding(padding),
                 contentAlignment = androidx.compose.ui.Alignment.Center
             ) {
-                Text("Start typing to search KiriCart", style = MaterialTheme.typography.bodyLarge)
+                Text("Start typing to search Kiri-in", style = MaterialTheme.typography.bodyLarge)
             }
         }
     }
