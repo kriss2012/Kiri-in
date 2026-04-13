@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kiri.in.feature.orders"
+    namespace = "com.kiri_in.feature.orders"
     compileSdk = 34
 
     defaultConfig {
