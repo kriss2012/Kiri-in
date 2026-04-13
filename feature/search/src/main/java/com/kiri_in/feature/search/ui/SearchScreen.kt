@@ -13,7 +13,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kiri_in.core.common.model.Product
-import com.kiri_in.core.common.viewmodel.CartViewModel
+import com.kiri_in.feature.cart.ui.CartViewModel
 import com.kiri_in.core.designsystem.animations.shimmerLoadingAnimation
 import com.kiri_in.feature.catalog.ui.components.ProductListItem
 
