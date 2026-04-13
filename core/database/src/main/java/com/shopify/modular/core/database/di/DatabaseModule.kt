@@ -2,6 +2,8 @@ package com.shopify.modular.core.database.di
 
 import android.content.Context
 import androidx.room.Room
+import com.shopify.modular.core.database.dao.CartDao
+import com.shopify.modular.core.database.dao.NotificationDao
 import com.shopify.modular.core.database.dao.WishlistDao
 import com.shopify.modular.core.database.db.KiriDatabase
 import dagger.Module
@@ -12,7 +14,7 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
 @Module
-@InstallIn(SingletonComponent)
+@InstallIn(SingletonComponent::class)
 object DatabaseModule {
 
     @Provides
