@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kiri.in.feature.notifications"
+    namespace = "com.kiri_in.feature.notifications"
     compileSdk = 34
 
     defaultConfig {
