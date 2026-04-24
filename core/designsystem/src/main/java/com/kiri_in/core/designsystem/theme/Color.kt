@@ -2,26 +2,53 @@ package com.kiri_in.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Premium Palette
-// Kiri-in Premium Palette
+/**
+ * Bugatti Design System Palette
+ * 
+ * Based on the extreme monochromatic showroom aesthetic:
+ * Pure Black, Brilliant White, and Technical Gray.
+ */
+
+// Core Canvas (Velvet Black)
+val VelvetBlack = Color(0xFF000000)
+val ShowroomWhite = Color(0xFFFFFFFF)
+val SilverMist = Color(0xFF999999) 
+val DarkGray = Color(0xFF111111) // Technical depth only
+
+// Semantic Aliases for high-performance interaction
+val KiriBackground = VelvetBlack
+val KiriSurface = VelvetBlack
+val KiriPrimary = ShowroomWhite
+val KiriSecondary = SilverMist
+val KiriError = SilverMist // Bugatti doesn't use red
+
+// Legacy compatibility
 val KiriEmerald = Color(0xFF10B981)
 val KiriEmeraldDark = Color(0xFF065F46)
 val KiriNavy = Color(0xFF1E293B)
 val KiriGray = Color(0xFF64748B)
 val KiriWhite = Color(0xFFF8FAFC)
 
-// Accent Colors
-val KiriGold = Color(0xFFFACC15)
-val KiriCyan = Color(0xFF22D3EE)
-val KiriIndigo = Color(0xFF6366F1)
+val Ivory = ShowroomWhite
+val Parchment = VelvetBlack
+val OliveGray = SilverMist
+val StoneGray = SilverMist
+val TerracottaBrand = ShowroomWhite
+val ErrorCrimson = SilverMist
+val AnthropicNearBlack = VelvetBlack
+val BorderCream = SilverMist
+val LogoGradient = ShowroomWhite
+val WarmSand = SilverMist
+val CharcoalWarm = DarkGray
 
-// Dark Mode Palette
-val DarkBackground = Color(0xFF0F172A)
-val DarkSurface = Color(0xFF1E293B)
-val DarkTextPrimary = Color(0xFFF8FAFC)
-val DarkTextSecondary = Color(0xFF94A3B8)
+// Technical / Semantic
+val ObsidianSurface = Color(0xFF030303)
+
+// Interaction states
+val HoverOverlay = Color(0x1AFFFFFF)
+val ActiveOverlay = Color(0x33FFFFFF)
 
 // Gradients
-val PremiumGradient = listOf(KiriEmerald, KiriCyan)
-val KiriBrandGradient = listOf(KiriNavy, KiriEmerald)
-val SplashGradient = listOf(Color.White, KiriWhite)
+val PremiumGradient = listOf(ShowroomWhite, SilverMist)
+val KiriBrandGradient = listOf(VelvetBlack, DarkGray)
+val SplashGradient = listOf(VelvetBlack, DarkGray)
