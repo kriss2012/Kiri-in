@@ -6,39 +6,75 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Using Default for now, but configured with premium spacing and sizing
+/**
+ * Bugatti Design System Typography
+ */
+
+val JetBrainsMono = FontFamily.Monospace
+
+val BugattiDisplayFont = JetBrainsMono
+val BugattiMonoFont = JetBrainsMono
+val BugattiTextFont = FontFamily.SansSerif
+
 val KiriTypography = Typography(
     displayLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Bold,
-        fontSize = 32.sp,
-        lineHeight = 40.sp,
-        letterSpacing = (-0.5).sp
+        fontFamily = BugattiDisplayFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 120.sp, 
+        lineHeight = 110.sp,
+        letterSpacing = 0.sp
+    ),
+    headlineLarge = TextStyle(
+        fontFamily = BugattiDisplayFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 64.sp,
+        lineHeight = 64.sp,
+        letterSpacing = 1.4.sp
     ),
     headlineMedium = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 24.sp,
-        lineHeight = 32.sp
+        fontFamily = BugattiDisplayFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 36.sp,
+        lineHeight = 40.sp
     ),
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
+    labelLarge = TextStyle(
+        fontFamily = BugattiMonoFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+        letterSpacing = 1.4.sp
+    ),
+    labelMedium = TextStyle(
+        fontFamily = BugattiMonoFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 1.2.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = BugattiMonoFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 10.sp,
+        lineHeight = 14.sp,
+        letterSpacing = 1.1.sp
+    ),
+    bodyLarge = TextStyle(
+        fontFamily = BugattiTextFont,
+        fontWeight = FontWeight.Normal,
         fontSize = 20.sp,
         lineHeight = 28.sp
     ),
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
+    bodyMedium = TextStyle(
+        fontFamily = BugattiTextFont,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
+        lineHeight = 24.sp
     ),
-    labelMedium = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
+    bodySmall = TextStyle(
+        fontFamily = BugattiTextFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+        color = SilverMist
     )
 )
