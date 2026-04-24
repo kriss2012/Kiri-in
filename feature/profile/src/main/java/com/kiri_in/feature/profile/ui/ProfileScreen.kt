@@ -133,7 +133,7 @@ fun ProfileScreen(
                         icon = Icons.Default.ShoppingCart
                     )
 
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = SilverMist.copy(alpha = 0.1f))
+                    Divider(modifier = Modifier.padding(vertical = 12.dp), color = SilverMist.copy(alpha = 0.1f))
 
                     SettingsRow(
                         title = "ABOUT_KIRI_IN",
@@ -142,7 +142,7 @@ fun ProfileScreen(
                         icon = Icons.Default.Info
                     )
 
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = SilverMist.copy(alpha = 0.1f))
+                    Divider(modifier = Modifier.padding(vertical = 12.dp), color = SilverMist.copy(alpha = 0.1f))
 
                     SettingsRow(
                         title = "HELP_AND_SUPPORT",
@@ -151,7 +151,7 @@ fun ProfileScreen(
                         icon = Icons.Default.Help
                     )
 
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = SilverMist.copy(alpha = 0.1f))
+                    Divider(modifier = Modifier.padding(vertical = 12.dp), color = SilverMist.copy(alpha = 0.1f))
 
                     SettingsRow(
                         title = "PRIVACY_POLICY",
