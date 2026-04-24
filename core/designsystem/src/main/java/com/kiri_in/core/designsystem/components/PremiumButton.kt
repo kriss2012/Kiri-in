@@ -1,15 +1,11 @@
 package com.kiri_in.core.designsystem.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,52 +14,35 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.kiri_in.core.designsystem.theme.KiriEmerald
-import com.kiri_in.core.designsystem.theme.KiriIndigo
-import com.kiri_in.core.designsystem.theme.PremiumGradient
+import com.kiri_in.core.designsystem.theme.KiriTypography
 
 @Composable
 fun PremiumButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    isGradient: Boolean = false
+    isGradient: Boolean = false,
+    containerColor: Color? = null,
+    contentColor: Color? = null
 ) {
-    if (isGradient) {
-        Box(
-            modifier = modifier
-                .fillMaxWidth()
-                .background(
-                    brush = Brush.linearGradient(PremiumGradient),
-                    shape = RoundedCornerShape(12.dp)
-                )
-                .clickable(onClick = onClick)
-                .padding(vertical = 16.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = text,
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp
-            )
-        }
-    } else {
-        Button(
-            onClick = onClick,
-            modifier = modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = KiriEmerald,
-                contentColor = Color.White
-            ),
-            contentPadding = PaddingValues(vertical = 16.dp)
-        ) {
-            Text(
-                text = text,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp
-            )
-        }
+    val finalContainerColor = containerColor ?: MaterialTheme.colorScheme.primary
+    val finalContentColor = contentColor ?: MaterialTheme.colorScheme.onPrimary
+
+    Button(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(8.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = finalContainerColor,
+            contentColor = finalContentColor
+        ),
+        border = if (finalContainerColor == Color.Transparent) BorderStroke(1.dp, finalContentColor.copy(alpha = 0.5f)) else null,
+        contentPadding = PaddingValues(vertical = 16.dp)
+    ) {
+        Text(
+            text = text.uppercase(),
+            style = KiriTypography.labelLarge,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
