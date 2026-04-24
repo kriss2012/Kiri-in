@@ -1,17 +1,20 @@
 package com.kiri_in.feature.auth.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kiri_in.core.designsystem.components.PremiumButton
-import com.kiri_in.core.designsystem.theme.KiriNavy
+import com.kiri_in.core.designsystem.theme.*
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
@@ -21,58 +24,81 @@ fun LoginScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
-    Column(
-        modifier = modifier
+    Box(
+        modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .background(VelvetBlack)
     ) {
-        Text(
-            text = "Welcome Back",
-            style = MaterialTheme.typography.displayLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-        
-        Text(
-            text = "Login to your Shopify account",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = 32.dp)
-        )
-
-        OutlinedTextField(
-            value = email,
-            onValueChange = { email = it },
-            label = { Text("Email Address") },
-            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-            shape = MaterialTheme.shapes.medium
-        )
-
-        OutlinedTextField(
-            value = password,
-            onValueChange = { password = it },
-            label = { Text("Password") },
-            visualTransformation = PasswordVisualTransformation(),
-            modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
-            shape = MaterialTheme.shapes.medium
-        )
-
-        PremiumButton(
-            text = "Login",
-            onClick = onLoginSuccess,
-            isGradient = true
-        )
-
-        TextButton(
-            onClick = onSignupClick,
-            modifier = Modifier.padding(top = 16.dp)
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Don't have an account? Sign Up",
-                color = MaterialTheme.colorScheme.primary
+                text = "KIRI_IN",
+                style = KiriTypography.displayLarge.copy(fontSize = 48.sp),
+                color = ShowroomWhite,
+                modifier = Modifier.padding(bottom = 8.dp)
             )
+            
+            Text(
+                text = "SYSTEM_AUTHENTICATION_REQUIRED",
+                style = KiriTypography.labelSmall,
+                color = SilverMist,
+                modifier = Modifier.padding(bottom = 48.dp)
+            )
+
+            OutlinedTextField(
+                value = email,
+                onValueChange = { email = it },
+                label = { Text("EMAIL_IDENTITY", style = KiriTypography.labelSmall) },
+                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                shape = MaterialTheme.shapes.small,
+                colors = TextFieldDefaults.outlinedTextFieldColors(
+                    focusedBorderColor = ShowroomWhite,
+                    unfocusedBorderColor = SilverMist.copy(alpha = 0.3f),
+                    focusedLabelColor = ShowroomWhite,
+                    unfocusedLabelColor = SilverMist,
+                    cursorColor = ShowroomWhite
+                ),
+                textStyle = KiriTypography.bodyMedium.copy(color = ShowroomWhite)
+            )
+
+            OutlinedTextField(
+                value = password,
+                onValueChange = { password = it },
+                label = { Text("ACCESS_KEY", style = KiriTypography.labelSmall) },
+                visualTransformation = PasswordVisualTransformation(),
+                modifier = Modifier.fillMaxWidth().padding(bottom = 32.dp),
+                shape = MaterialTheme.shapes.small,
+                colors = TextFieldDefaults.outlinedTextFieldColors(
+                    focusedBorderColor = ShowroomWhite,
+                    unfocusedBorderColor = SilverMist.copy(alpha = 0.3f),
+                    focusedLabelColor = ShowroomWhite,
+                    unfocusedLabelColor = SilverMist,
+                    cursorColor = ShowroomWhite
+                ),
+                textStyle = KiriTypography.bodyMedium.copy(color = ShowroomWhite)
+            )
+
+            PremiumButton(
+                text = "INITIATE_SESSION",
+                onClick = onLoginSuccess
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            TextButton(
+                onClick = onSignupClick
+            ) {
+                Text(
+                    text = "CREATE_NEW_IDENTITY",
+                    style = KiriTypography.labelSmall,
+                    color = SilverMist
+                )
+            }
         }
     }
 }
