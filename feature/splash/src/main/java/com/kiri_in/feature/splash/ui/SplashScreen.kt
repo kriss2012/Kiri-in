@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -17,8 +18,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.kiri_in.core.designsystem.theme.PremiumGradient
-import com.kiri_in.core.designsystem.theme.KiriWhite
+import com.kiri_in.core.designsystem.theme.*
 import kotlinx.coroutines.delay
 
 @Composable
@@ -29,29 +29,26 @@ fun SplashScreen(
     val infiniteTransition = rememberInfiniteTransition(label = "logo_pulse")
     val scale by infiniteTransition.animateFloat(
         initialValue = 1f,
-        targetValue = 1.1f,
+        targetValue = 1.05f,
         animationSpec = infiniteRepeatable(
-            animation = tween(1000, easing = LinearEasing),
+            animation = tween(2000, easing = LinearEasing),
             repeatMode = RepeatMode.Reverse
         ),
         label = "scale"
     )
 
     val splashAlpha = remember { Animatable(0f) }
-    val madeIconAlpha = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) {
-        splashAlpha.animateTo(1f, animationSpec = tween(1500))
-        delay(500)
-        madeIconAlpha.animateTo(1f, animationSpec = tween(1000))
-        delay(1000)
+        splashAlpha.animateTo(1f, animationSpec = tween(2000))
+        delay(1500)
         onTimeout()
     }
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(com.kiri_in.core.designsystem.theme.SplashGradient)),
+            .background(VelvetBlack),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -59,65 +56,33 @@ fun SplashScreen(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.fillMaxSize()
         ) {
-            // Main Logo
-            Box(
-                modifier = Modifier
-                    .size(180.dp)
-                    .scale(scale)
-                    .alpha(splashAlpha.value),
-                contentAlignment = Alignment.Center
-            ) {
-                // We assume R.drawable.kiri_logo exists in the designsystem module
-                /*
-                Image(
-                    painter = painterResource(id = com.kiri_in.core.designsystem.R.drawable.kiri_logo),
-                    contentDescription = "Kiri-in Logo",
-                    modifier = Modifier.fillMaxSize()
-                )
-                */
-            }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
             Text(
-                text = "Kiri-in",
-                style = MaterialTheme.typography.displayLarge,
-                brush = Brush.linearGradient(com.kiri_in.core.designsystem.theme.KiriBrandGradient),
-                fontWeight = FontWeight.Black,
-                modifier = Modifier.alpha(splashAlpha.value)
+                text = "KIRI_IN",
+                style = KiriTypography.displayLarge,
+                color = ShowroomWhite,
+                modifier = Modifier
+                    .scale(scale)
+                    .alpha(splashAlpha.value)
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(16.dp))
             
             Text(
-                text = "Premium E-Commerce",
-                style = MaterialTheme.typography.bodyLarge,
-                color = com.kiri_in.core.designsystem.theme.KiriGray,
+                text = "PROTOCOL_VERSION_1.0_INITIALIZING",
+                style = KiriTypography.labelSmall,
+                color = SilverMist,
                 modifier = Modifier.alpha(splashAlpha.value)
             )
         }
-
-/*
-        // Footer: Made in India Badge
-        Column(
+        
+        CircularProgressIndicator(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 64.dp)
-                .alpha(madeIconAlpha.value),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Image(
-                painter = painterResource(id = com.kiri_in.core.designsystem.R.drawable.made_in_india),
-                contentDescription = "Made in India",
-                modifier = Modifier.size(60.dp)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "Made with Pride",
-                style = MaterialTheme.typography.labelSmall,
-                color = com.kiri_in.core.designsystem.theme.KiriGray
-            )
-        }
-*/
+                .padding(bottom = 96.dp)
+                .size(32.dp)
+                .alpha(splashAlpha.value),
+            color = ShowroomWhite,
+            strokeWidth = 1.dp
+        )
     }
 }
