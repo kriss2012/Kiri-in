@@ -8,38 +8,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = KiriEmerald,
-    secondary = KiriIndigo,
-    tertiary = KiriGold,
-    background = DarkBackground,
-    surface = DarkSurface,
-    onPrimary = Color.White,
-    onBackground = DarkTextPrimary,
-    onSurface = DarkTextPrimary,
-    onSecondary = Color.White
+    primary = ShowroomWhite,
+    secondary = SilverMist,
+    tertiary = DarkGray,
+    background = VelvetBlack,
+    surface = VelvetBlack,
+    onPrimary = VelvetBlack,
+    onSecondary = VelvetBlack,
+    onTertiary = ShowroomWhite,
+    onBackground = ShowroomWhite,
+    onSurface = ShowroomWhite,
+    error = SilverMist
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = KiriEmerald,
-    secondary = KiriIndigo,
-    tertiary = KiriGold,
-    background = KiriWhite,
-    surface = Color.White,
-    onPrimary = Color.White,
-    onBackground = KiriNavy,
-    onSurface = KiriNavy,
-    onSecondary = Color.White
-)
+private val LightColorScheme = DarkColorScheme // Bugatti is monochromatic
 
 @Composable
 fun KiriInTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
+    val colorScheme = DarkColorScheme // Always use Bugatti dark theme for premium feel
 
     MaterialTheme(
         colorScheme = colorScheme,
