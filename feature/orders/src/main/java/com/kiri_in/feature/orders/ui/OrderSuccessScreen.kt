@@ -3,6 +3,7 @@ package com.kiri_in.feature.orders.ui
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
@@ -17,7 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kiri_in.core.designsystem.components.PremiumButton
-import com.kiri_in.core.designsystem.theme.KiriEmerald
+import com.kiri_in.core.designsystem.theme.*
 import kotlinx.coroutines.delay
 
 @Composable
@@ -40,6 +41,7 @@ fun OrderSuccessScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .background(VelvetBlack)
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -50,7 +52,7 @@ fun OrderSuccessScreen(
             Icon(
                 Icons.Default.CheckCircle,
                 contentDescription = null,
-                tint = KiriEmerald,
+                tint = ShowroomWhite,
                 modifier = Modifier
                     .size(120.dp)
                     .scale(scale)
@@ -59,43 +61,24 @@ fun OrderSuccessScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             Text(
-                text = "Order Placed!",
-                style = MaterialTheme.typography.displayMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
+                text = "TRANSACTION_VERIFIED",
+                style = KiriTypography.headlineMedium,
+                color = ShowroomWhite
             )
 
             Text(
-                text = "Your booking has been confirmed.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp)
+                text = "Registry confirmed. Inventory allocated for distribution.",
+                style = KiriTypography.bodySmall,
+                color = SilverMist,
+                modifier = Modifier.padding(top = 16.dp)
             )
 
-            Spacer(modifier = Modifier.height(48.dp))
+            Spacer(modifier = Modifier.height(64.dp))
 
             PremiumButton(
-                text = "Continue Shopping",
-                onClick = onContinueShopping,
-                isGradient = true
+                text = "RETURN_TO_CATALOG",
+                onClick = onContinueShopping
             )
         }
-        
-        // Simple "Confetti" Canvas
-        if (isVisible) {
-            ConfettiEffect()
-        }
-    }
-}
-
-@Composable
-fun ConfettiEffect() {
-    val colors = listOf(Color.Red, Color.Blue, Color.Green, Color.Yellow, Color.Magenta)
-    val particles = remember { List(30) { (0..100).random() } }
-    
-    // In a real app we'd use a proper animation state for particles,
-    // but for this demo a simple static canvas with visibility is a placeholder.
-    Canvas(modifier = Modifier.fillMaxSize()) {
-        // Draw some random dots/rects
     }
 }
