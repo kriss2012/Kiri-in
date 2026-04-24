@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -19,6 +20,10 @@ import com.kiri_in.core.common.model.Product
 import com.kiri_in.feature.cart.ui.CartViewModel
 import com.kiri_in.core.designsystem.animations.shimmerLoadingAnimation
 import com.kiri_in.core.designsystem.product.ProductListItem
+import com.kiri_in.core.designsystem.theme.KiriTypography
+import com.kiri_in.core.designsystem.theme.VelvetBlack
+import com.kiri_in.core.designsystem.theme.ShowroomWhite
+import com.kiri_in.core.designsystem.theme.SilverMist
 import com.kiri_in.feature.wishlist.ui.WishlistViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,7 +46,7 @@ fun ProductListScreen(
         topBar = {
             TopAppBar(
                 title = { 
-                    Text("Kiri-in", fontWeight = FontWeight.Bold) 
+                    Text("KIRI_CATALOG", style = KiriTypography.labelLarge) 
                 },
                 actions = {
                     IconButton(onClick = onNotificationClick) {
@@ -49,12 +54,13 @@ fun ProductListScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = com.kiri_in.core.designsystem.theme.KiriNavy,
-                    titleContentColor = Color.White,
-                    actionIconContentColor = Color.White
+                    containerColor = VelvetBlack,
+                    titleContentColor = ShowroomWhite,
+                    actionIconContentColor = ShowroomWhite
                 )
             )
-        }
+        },
+        containerColor = VelvetBlack
     ) { padding ->
         Column(modifier = modifier.padding(top = padding.calculateTopPadding())) {
             // Category Ribbon
@@ -68,7 +74,7 @@ fun ProductListScreen(
                             modifier = Modifier
                                 .width(80.dp)
                                 .height(32.dp)
-                                .shimmerLoadingAnimation(shape = RoundedCornerShape(16.dp))
+                                .shimmerLoadingAnimation()
                         )
                     }
                 } else {
@@ -79,11 +85,17 @@ fun ProductListScreen(
                             onClick = { 
                                 catalogViewModel.setCategory(if (category == "All") null else category)
                             },
-                            label = { Text(category) },
-                            shape = RoundedCornerShape(16.dp),
+                            label = { Text(category.uppercase(), style = KiriTypography.labelSmall) },
+                            shape = RoundedCornerShape(4.dp),
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = com.kiri_in.core.designsystem.theme.KiriEmerald,
-                                selectedLabelColor = Color.White
+                                selectedContainerColor = ShowroomWhite,
+                                selectedLabelColor = VelvetBlack,
+                                containerColor = Color.Transparent,
+                                labelColor = SilverMist
+                            ),
+                            border = FilterChipDefaults.filterChipBorder(
+                                borderColor = if (isSelected) ShowroomWhite else SilverMist.copy(alpha = 0.3f),
+                                borderWidth = 1.dp
                             )
                         )
                     }
