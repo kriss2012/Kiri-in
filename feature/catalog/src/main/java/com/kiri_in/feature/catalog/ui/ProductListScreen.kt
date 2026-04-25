@@ -1,5 +1,6 @@
 package com.kiri_in.feature.catalog.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -12,18 +13,15 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kiri_in.core.common.model.Product
 import com.kiri_in.feature.cart.ui.CartViewModel
 import com.kiri_in.core.designsystem.animations.shimmerLoadingAnimation
 import com.kiri_in.core.designsystem.product.ProductListItem
-import com.kiri_in.core.designsystem.theme.KiriTypography
-import com.kiri_in.core.designsystem.theme.VelvetBlack
-import com.kiri_in.core.designsystem.theme.ShowroomWhite
-import com.kiri_in.core.designsystem.theme.SilverMist
+import com.kiri_in.core.designsystem.theme.*
 import com.kiri_in.feature.wishlist.ui.WishlistViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,13 +52,16 @@ fun ProductListScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = VelvetBlack,
+                    containerColor = Color.White.copy(alpha = 0.05f),
                     titleContentColor = ShowroomWhite,
                     actionIconContentColor = ShowroomWhite
+                ),
+                modifier = Modifier.background(
+                    Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.3f), Color.Transparent))
                 )
             )
         },
-        containerColor = VelvetBlack
+        containerColor = Color.Transparent
     ) { padding ->
         Column(modifier = modifier.padding(top = padding.calculateTopPadding())) {
             // Category Ribbon
@@ -90,7 +91,7 @@ fun ProductListScreen(
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = ShowroomWhite,
                                 selectedLabelColor = VelvetBlack,
-                                containerColor = Color.Transparent,
+                                containerColor = Color.White.copy(alpha = 0.1f),
                                 labelColor = SilverMist
                             ),
                             border = FilterChipDefaults.filterChipBorder(
