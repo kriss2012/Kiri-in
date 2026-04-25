@@ -40,6 +40,7 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     api(project(":core:common"))
+    implementation(libs.androidx.ui.text.google.fonts)
     api("io.coil-kt:coil-compose:2.5.0")
 
     testImplementation(libs.junit)
