@@ -3,7 +3,7 @@ package com.kiri_in.feature.search.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kiri_in.core.common.model.Product
-import com.kiri_in.feature.catalog.domain.repository.ProductRepository
+import com.kiri_in.core.network.repository.ProductRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.*
