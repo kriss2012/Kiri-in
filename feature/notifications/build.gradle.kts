@@ -26,6 +26,13 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    // Exclude conflicting legacy animation resources from transitive deps
+    packaging {
+        resources {
+            excludes += "META-INF/**"
+        }
+    }
 }
 
 dependencies {
@@ -41,6 +48,7 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
+    // Explicit appcompat to resolve abc_* resource integers
     implementation("androidx.appcompat:appcompat:1.6.1")
     
     // Hilt
