@@ -1,8 +1,10 @@
 package com.kiri_in.app.ui
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
@@ -14,7 +16,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.kiri_in.core.common.viewmodel.CartViewModel
+import com.kiri_in.feature.cart.ui.CartViewModel
 import com.kiri_in.feature.catalog.ui.ProductListScreen
 import com.kiri_in.feature.auth.ui.LoginScreen
 import com.kiri_in.feature.splash.ui.SplashScreen
@@ -39,6 +41,7 @@ sealed class Screen(val route: String, val title: String, val icon: androidx.com
     object Notifications : Screen("notifications", "Notifications", Icons.Default.Notifications)
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainApp(
     cartViewModel: CartViewModel = hiltViewModel()
