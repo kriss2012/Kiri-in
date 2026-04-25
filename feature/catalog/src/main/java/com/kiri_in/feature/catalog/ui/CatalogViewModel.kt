@@ -3,11 +3,9 @@ package com.kiri_in.feature.catalog.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kiri_in.core.common.model.Product
-import com.kiri_in.feature.catalog.domain.repository.ProductRepository
+import com.kiri_in.core.network.repository.ProductRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -19,7 +17,7 @@ class CatalogViewModel @Inject constructor(
     private val _products = MutableStateFlow<List<Product>>(emptyList())
     val products: StateFlow<List<Product>> = _products.asStateFlow()
 
-    private val _isLoading = MutableStateFlow(true)
+    private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     private val _selectedCategory = MutableStateFlow<String?>(null)
@@ -34,7 +32,7 @@ class CatalogViewModel @Inject constructor(
         loadProducts()
     }
 
-    fun loadProducts() {
+    private fun loadProducts() {
         viewModelScope.launch {
             _isLoading.value = true
             _products.value = repository.getProducts(category = _selectedCategory.value)
