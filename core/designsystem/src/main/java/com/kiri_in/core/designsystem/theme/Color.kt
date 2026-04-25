@@ -48,7 +48,13 @@ val ObsidianSurface = Color(0xFF030303)
 val HoverOverlay = Color(0x1AFFFFFF)
 val ActiveOverlay = Color(0x33FFFFFF)
 
+// Glassmorphic tokens
+val GlassBackground = Color(0x1AFFFFFF)
+val GlassBorder = Color(0x4DFFFFFF)
+val GlassSurface = Color(0x0DFFFFFF)
+
 // Gradients
 val PremiumGradient = listOf(ShowroomWhite, SilverMist)
 val KiriBrandGradient = listOf(VelvetBlack, DarkGray)
 val SplashGradient = listOf(VelvetBlack, DarkGray)
+val GlassGradient = listOf(Color(0x33FFFFFF), Color(0x0DFFFFFF))
