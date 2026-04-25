@@ -4,13 +4,13 @@ import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.googlefonts.GoogleFont
 import androidx.compose.ui.text.googlefonts.Font
+import androidx.compose.ui.text.googlefonts.GoogleFont
+import androidx.compose.ui.unit.sp
 import com.kiri_in.core.designsystem.R
 
 /**
- * Bugatti Design System Typography
+ * Bugatti Design System Typography with Glassmorphic JetBrains Mono
  */
 
 val provider = GoogleFont.Provider(
@@ -27,28 +27,28 @@ val JetBrainsMono = FontFamily(
 
 val BugattiDisplayFont = JetBrainsMono
 val BugattiMonoFont = JetBrainsMono
-val BugattiTextFont = FontFamily.SansSerif
+val BugattiTextFont = JetBrainsMono
 
 val KiriTypography = Typography(
     displayLarge = TextStyle(
         fontFamily = BugattiDisplayFont,
         fontWeight = FontWeight.Normal,
-        fontSize = 120.sp, 
-        lineHeight = 110.sp,
+        fontSize = 90.sp, 
+        lineHeight = 100.sp,
         letterSpacing = 0.sp
     ),
     headlineLarge = TextStyle(
         fontFamily = BugattiDisplayFont,
         fontWeight = FontWeight.Normal,
-        fontSize = 64.sp,
-        lineHeight = 64.sp,
+        fontSize = 48.sp,
+        lineHeight = 56.sp,
         letterSpacing = 1.4.sp
     ),
     headlineMedium = TextStyle(
         fontFamily = BugattiDisplayFont,
         fontWeight = FontWeight.Normal,
-        fontSize = 36.sp,
-        lineHeight = 40.sp
+        fontSize = 32.sp,
+        lineHeight = 36.sp
     ),
     labelLarge = TextStyle(
         fontFamily = BugattiMonoFont,
@@ -74,8 +74,8 @@ val KiriTypography = Typography(
     bodyLarge = TextStyle(
         fontFamily = BugattiTextFont,
         fontWeight = FontWeight.Normal,
-        fontSize = 20.sp,
-        lineHeight = 28.sp
+        fontSize = 18.sp,
+        lineHeight = 26.sp
     ),
     bodyMedium = TextStyle(
         fontFamily = BugattiTextFont,
