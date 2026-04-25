@@ -2,7 +2,6 @@ package com.kiri_in.feature.orders.ui
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -13,10 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.kiri_in.core.designsystem.components.PremiumButton
 import com.kiri_in.core.designsystem.theme.*
 import kotlinx.coroutines.delay
@@ -41,7 +37,7 @@ fun OrderSuccessScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(VelvetBlack)
+            .background(Color.Transparent)
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -67,8 +63,8 @@ fun OrderSuccessScreen(
             )
 
             Text(
-                text = "Registry confirmed. Inventory allocated for distribution.",
-                style = KiriTypography.bodySmall,
+                text = "REGISTRY_CONFIRMED_DISTRIBUTION_INITIALIZED",
+                style = KiriTypography.labelSmall,
                 color = SilverMist,
                 modifier = Modifier.padding(top = 16.dp)
             )
