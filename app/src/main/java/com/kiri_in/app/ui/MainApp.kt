@@ -150,6 +150,7 @@ fun MainApp(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GlassmorphicBottomBar(
     navController: androidx.navigation.NavController,
