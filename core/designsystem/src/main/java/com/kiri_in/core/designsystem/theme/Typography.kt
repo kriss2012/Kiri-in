@@ -6,11 +6,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+import androidx.compose.ui.text.font.Font
+import com.kiri_in.core.designsystem.R
+
 /**
  * Bugatti Design System Typography
  */
 
-val JetBrainsMono = FontFamily.Monospace
+val JetBrainsMono = FontFamily(
+    Font(R.font.jetbrains_mono_regular)
+)
 
 val BugattiDisplayFont = JetBrainsMono
 val BugattiMonoFont = JetBrainsMono
