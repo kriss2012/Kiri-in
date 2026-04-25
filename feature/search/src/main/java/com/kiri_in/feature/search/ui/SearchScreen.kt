@@ -8,6 +8,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -15,7 +17,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.kiri_in.core.common.model.Product
 import com.kiri_in.feature.cart.ui.CartViewModel
 import com.kiri_in.core.designsystem.animations.shimmerLoadingAnimation
-import com.kiri_in.feature.catalog.ui.components.ProductListItem
+import com.kiri_in.core.designsystem.product.ProductListItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,7 +65,7 @@ fun SearchScreen(
                 } else if (searchQuery.isNotBlank()) {
                     Column(
                         modifier = Modifier.fillMaxSize().padding(32.dp),
-                        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                        horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text(
@@ -76,7 +78,7 @@ fun SearchScreen(
                             text = "Check the spelling or try a more general keyword.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                            textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(24.dp))
                         Button(onClick = { searchViewModel.onQueryChange("") }) {
@@ -93,7 +95,7 @@ fun SearchScreen(
                 modifier = modifier
                     .fillMaxSize()
                     .padding(padding),
-                contentAlignment = androidx.compose.ui.Alignment.Center
+                contentAlignment = Alignment.Center
             ) {
                 Text("Start typing to search Kiri-in", style = MaterialTheme.typography.bodyLarge)
             }
