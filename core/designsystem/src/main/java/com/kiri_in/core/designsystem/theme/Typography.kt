@@ -1,20 +1,21 @@
-package com.kiri_in.core.designsystem.theme
-
-import androidx.compose.material3.Typography
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-
-import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.googlefonts.GoogleFont
+import androidx.compose.ui.text.googlefonts.Font
 import com.kiri_in.core.designsystem.R
 
 /**
  * Bugatti Design System Typography
  */
 
+val provider = GoogleFont.Provider(
+    providerAuthority = "com.google.android.gms.fonts",
+    providerPackage = "com.google.android.gms",
+    certificates = R.array.com_google_android_gms_fonts_certs
+)
+
+val JetBrainsMonoFont = GoogleFont("JetBrains Mono")
+
 val JetBrainsMono = FontFamily(
-    Font(R.font.jetbrains_mono_regular)
+    Font(googleFont = JetBrainsMonoFont, fontProvider = provider)
 )
 
 val BugattiDisplayFont = JetBrainsMono
