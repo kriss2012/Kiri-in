@@ -48,7 +48,14 @@ fun SplashScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(VelvetBlack),
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        Color(0xFF000000),
+                        Color(0xFF0F172A)
+                    )
+                )
+            ),
         contentAlignment = Alignment.Center
     ) {
         Column(
