@@ -1,5 +1,6 @@
 package com.kiri_in.feature.search.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -10,7 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -18,6 +19,7 @@ import com.kiri_in.core.common.model.Product
 import com.kiri_in.feature.cart.ui.CartViewModel
 import com.kiri_in.core.designsystem.animations.shimmerLoadingAnimation
 import com.kiri_in.core.designsystem.product.ProductListItem
+import com.kiri_in.core.designsystem.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,6 +34,7 @@ fun SearchScreen(
     val isLoading by searchViewModel.isLoading.collectAsState()
 
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             SearchBar(
                 query = searchQuery,
@@ -39,11 +42,20 @@ fun SearchScreen(
                 onSearch = { /* Handled by debounce */ },
                 active = true,
                 onActiveChange = { },
-                placeholder = { Text("Search Products...") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search Icon") },
+                placeholder = { Text("SEARCH_PRODUCTS", style = KiriTypography.labelSmall) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search Icon", tint = ShowroomWhite) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(16.dp),
+                colors = SearchBarDefaults.colors(
+                    containerColor = Color.White.copy(alpha = 0.08f),
+                    dividerColor = SilverMist.copy(alpha = 0.2f),
+                    inputFieldColors = TextFieldDefaults.colors(
+                        focusedTextColor = ShowroomWhite,
+                        unfocusedTextColor = ShowroomWhite,
+                        cursorColor = ShowroomWhite
+                    )
+                )
             ) {
                 // Search Results Grid
                 if (isLoading) {
@@ -69,27 +81,27 @@ fun SearchScreen(
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text(
-                            text = "No results for \"$searchQuery\"",
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold
+                            text = "NO_RESULTS_FOR \"$searchQuery\"",
+                            style = KiriTypography.headlineMedium,
+                            color = ShowroomWhite,
+                            textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Check the spelling or try a more general keyword.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            text = "CHECK_SPELLING_OR_TRY_GENERAL_KEYWORDS",
+                            style = KiriTypography.bodySmall,
+                            color = SilverMist,
                             textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(24.dp))
-                        Button(onClick = { searchViewModel.onQueryChange("") }) {
-                            Text("Clear Search")
+                        TextButton(onClick = { searchViewModel.onQueryChange("") }) {
+                            Text("CLEAR_SEARCH", style = KiriTypography.labelSmall, color = ShowroomWhite)
                         }
                     }
                 }
             }
         }
     ) { padding ->
-        // This is a placeholder for the "Initial state" (trending items etc.)
         if (searchQuery.isBlank()) {
             Box(
                 modifier = modifier
@@ -97,7 +109,11 @@ fun SearchScreen(
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Start typing to search Kiri-in", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    "INITIATE_SEARCH_SEQUENCE", 
+                    style = KiriTypography.labelSmall, 
+                    color = SilverMist
+                )
             }
         }
     }
