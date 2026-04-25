@@ -231,5 +231,6 @@ fun MainApp(
                 NotificationScreen()
             }
         }
+        }
     }
 }
