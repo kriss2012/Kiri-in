@@ -66,6 +66,9 @@ dependencies {
     implementation(project(":feature:orders"))
     implementation(project(":feature:profile"))
     implementation(project(":feature:notifications"))
+    implementation(project(":feature:splash"))
+    implementation(project(":feature:search"))
+    implementation(project(":feature:wishlist"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
