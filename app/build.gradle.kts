@@ -84,6 +84,7 @@ dependencies {
     implementation("androidx.compose.runtime:runtime:1.5.4")
     implementation(libs.androidx.navigation.compose)
     implementation(libs.hilt.android)
+    implementation(libs.androidx.hilt.navigation.compose)
     kapt(libs.hilt.compiler)
 
     testImplementation(libs.junit)
