@@ -28,7 +28,7 @@ fun LoginScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(VelvetBlack)
+            .background(Color.Transparent)
     ) {
         Column(
             modifier = modifier
